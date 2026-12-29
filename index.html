@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دلالتنا | سوق المستعمل في أم درمان وسنجة</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#f5f5f5}
+header{background:#0a7a42;color:#fff;padding:20px;text-align:center}
+.cities,.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
+button{border:0;padding:10px 18px;border-radius:20px;background:#fff;cursor:pointer;font-size:16px}
+button.active{background:#0a7a42;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px}
+.card{background:#fff;border-radius:12px;padding:12px}
+.price{color:#0a7a42;font-weight:bold;font-size:18px}
+.wa{display:block;text-align:center;background:#25d366;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:8px}
+.publish{display:block;margin:16px;background:#ff9800;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-size:18px}
+</style>
+</head>
+<body>
+<header><h1>دلالتنا</h1><p>بيع واشتري المستعمل في مدينتك</p></header>
+
+<div class="cities">
+<button class="active" onclick="setCity('all',this)">الكل</button>
+<button onclick="setCity('omdurman',this)">أم درمان</button>
+<button onclick="setCity('sinja',this)">سنجة</button>
+</div>
+
+<div class="cats">
+<button class="active" onclick="setCat('all',this)">الكل</button>
+<button onclick="setCat('phones',this)">تلفونات</button>
+<button onclick="setCat('cars',this)">عربات ومواتر</button>
+<button onclick="setCat('furniture',this)">أثاث</button>
+<button onclick="setCat('electric',this)">أجهزة كهربائية</button>
+</div>
+
+<div class="grid" id="ads"></div>
+
+<a class="publish" href="https://wa.me/249XXXXXXXXX?text=داير أنشر إعلان في دلالتنا">انشر إعلانك مجاناً</a>
+
+<script>
+const ads=[
+{title:"سامسونج A14 ذاكرة 128 رام 6 نضيف",price:"700,000 جنيه",city:"omdurman",cityName:"أم درمان - الثورة",cat:"phones",phone:"249XXXXXXXXX"},
+{title:"آيفون 11 ذاكرة 128 بطارية 85%",price:"2,500,000 جنيه",city:"sinja",cityName:"سنجة - السوق الكبير",cat:"phones",phone:"249XXXXXXXXX"},
+{title:"كنبة وكرسيين خشب تقيل",price:"700,000 جنيه",city:"omdurman",cityName:"أم درمان - العرضة",cat:"furniture",phone:"249XXXXXXXXX"},
+{title:"موتر هوجن 3 موديل 2021 مرخص",price:"4,300,000 جنيه",city:"sinja",cityName:"سنجة - حي النصر",cat:"cars",phone:"249XXXXXXXXX"}
+];
+let city="all",cat="all";
+function render(){
+document.getElementById("ads").innerHTML=ads
+.filter(a=>(city=="all"||a.city==city)&&(cat=="all"||a.cat==cat))
+.map(a=>`<div class="card"><h3>${a.title}</h3><div class="price">${a.price}</div><p>${a.cityName}</p><a class="wa" href="https://wa.me/${a.phone}">واتساب البائع</a></div>`)
+.join("")||"<p>ما في إعلانات هنا لسه</p>";
+}
+function setCity(c,btn){city=c;btn.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();}
+function setCat(c,btn){cat=c;btn.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();}
+render();
+</script>
+</body>
+</html>
